@@ -1,0 +1,172 @@
+:root {
+  --bg-color: white;
+  --text-color: black;
+}
+
+body { 
+  margin-top: 15%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  font-family: 'Geist Mono', monospace;
+}
+
+body.dark {
+  --bg-color: #121212;
+  --text-color: #f5f5f5;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 50px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#animated-text span {
+  opacity: 0;
+  display: inline-block;
+  animation: fadeSlideUp 0.6s ease-out forwards;
+  transform: translateY(10px);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  letter-spacing: 1px;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.linkedin {
+  margin-top: 30%; display: flexbox; font-size: 30px; border-radius: 10px; border-width: 0px; cursor: pointer; margin-right: 30px; background: none;
+}
+
+.linkedin img {
+  display: block; 
+  width: 8vh;   /* ✅ same size as before */
+  height: auto;
+  transition: filter 0.3s ease;
+}
+
+.linkedin:hover img {
+  filter: drop-shadow(0 0 10px #0a66c2)
+          drop-shadow(0 0 20px #0a66c2)
+          drop-shadow(0 0 40px #0a66c2);
+}
+
+
+
+.LEETCODE {
+  display: flexbox;
+  background: none;
+  cursor: pointer;
+  border: none;
+  margin-bottom: 50px;
+  transition: filter 0.3s ease;
+}
+.LEETCODE img {
+  display: block; 
+  width: 8vh;   /* ✅ same size as before */
+  height: auto;
+  transition: filter 0.3s ease;
+}
+.LEETCODE:hover img {
+  filter: drop-shadow(0 0 10px rgb(255, 161, 22))
+          drop-shadow(0 0 20px rgb(255, 161, 22))
+          drop-shadow(0 0 40px rgb(255, 161, 22));
+}
+
+/* ✅ FIX: Remove blue bar around linked images */
+a, a:focus, a:active {
+  outline: none;
+  text-decoration: none;
+}
+
+button:focus, button:active {
+  outline: none;
+  border: none;
+}
+
+a img, button img {
+  border: none;
+  outline: none;
+  display: block;
+}
+.card{
+  
+  margin: 0 auto;
+  padding: 2em;
+  width: 300px;
+  background: #1c1f2b;
+  text-align: center;
+  border-radius: 10px;
+  position: relative;
+}
+/* Light mode - white card */
+body:not(.dark) .card {
+  background-color: white;
+  color: var(--text-color);
+}
+
+
+@property --angle{
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card::after, .card::before{
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-image: conic-gradient(from var(--angle), #ff4545, #00ff99, #006aff, #ff0095, #ff4545);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+  padding: 3px;
+  border-radius: 10px;
+  animation: 3s spin linear infinite;
+}
+.card::before{
+  filter: blur(1.5rem);
+  opacity: 0.5;
+}
+@keyframes spinIcon {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sunmoon {
+  display: inline-block; /* needed for transform */
+  animation: spinIcon 3s linear infinite;
+}
+
+@keyframes spin{
+  from{
+    --angle: 0deg;
+  }
+  to{
+    --angle: 360deg;
+  }
+}
